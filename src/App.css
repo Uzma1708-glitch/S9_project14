@@ -1,0 +1,146 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Subtle background glow */
+.app {
+  width: 100vw;
+  min-height: 70vh;
+  background-image: url("/ppl2.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+.app::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top, rgba(201,162,77,0.15), transparent 45%);
+  pointer-events: none;
+}
+
+/* Page title */
+.app h1 {
+   font-size: clamp(3 rem, 10vw, 6rem);
+  margin: 2rem 0 4rem 0;
+  color: #241919;
+  font-weight: 950;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+/* Table wrapper */
+.table-wrapper {
+  max-width: 1400px;
+  margin: auto;
+  padding: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Table base */
+.lux-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: linear-gradient(180deg, #F5EFE6, #EFE7DC);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    0 25px 60px rgba(0,0,0,0.6),
+    0 0 25px rgba(201,162,77,0.15);
+  position: relative;
+}
+
+/* Elegant top glow line */
+.lux-table::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, #C9A24D, transparent);
+}
+
+/* Table header */
+.lux-table thead {
+  background: linear-gradient(90deg, #4E342E, #3E2723);
+}
+
+.lux-table th {
+  padding: 16px 18px;
+  font-size: 14px;
+  letter-spacing: 0.6px;
+  color: #FAF7F2;
+  text-align: left;
+  font-weight: 600;
+}
+
+/* Table body */
+.lux-table td {
+  padding: 16px 18px;
+  font-size: 14px;
+  color: #4E342E;
+  border-bottom: 1px solid rgba(109, 76, 65, 0.25);
+}
+
+/* Row hover shimmer */
+.lux-table tbody tr {
+  position: relative;
+  transition: background 0.35s ease;
+}
+
+.lux-table tbody tr:hover {
+  background: rgba(201, 162, 77, 0.18);
+}
+
+/* Profile image */
+.lux-table img {
+  width: 63px;
+  height: 63px;
+  object-fit: cover;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid rgba(201, 162, 77, 0.45);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lux-table img:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 18px rgba(201,162,77,0.6);
+}
+
+/* Soft bottom fade */
+.lux-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .lux-table th,
+  .lux-table td {
+    font-size: 13px;
+    padding: 12px;
+  }
+
+  .app h1 {
+    font-size: 24px;
+  }
+}
+.app h1 {
+  margin-top: 2;
+  margin-bottom: 12px;
+}
+
+.table-wrapper {
+  margin-top: 0;
+}
